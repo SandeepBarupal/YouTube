@@ -162,3 +162,16 @@
   }
 
 }
+
+.video-card {
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+.video-card h3 {
+  color: var(--app-text);
+}
+
+.video-card p {
+  color: var(--app-muted);
+}

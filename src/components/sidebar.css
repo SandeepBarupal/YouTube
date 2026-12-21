@@ -140,3 +140,24 @@
     text-align: center;
   }
 }
+
+
+
+.sidebar {
+  background: var(--app-surface);
+  color: var(--app-text);
+  border-right: 1px solid var(--app-border);
+}
+
+.sidebar li {
+  color: var(--app-text);
+}
+
+.sidebar li:hover {
+  background: var(--app-hover);
+}
+
+.sidebar li.active {
+  background: var(--app-hover);
+  color: var(--app-text);
+}

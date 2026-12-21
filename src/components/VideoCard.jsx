@@ -1,12 +1,29 @@
 
 import {
   MoreVertical,
-  CheckCircle2
+  CheckCircle2,
+  Clock,
+  ThumbsUp
 } from "lucide-react";
 
 import "./videocard.css";
 
-function VideoCard({ video, onVideoClick }) {
+function VideoCard({
+  video,
+  onVideoClick,
+  onWatchLater,
+  onLikeVideo
+}) {
+
+  const handleWatchLater = (e) => {
+    e.stopPropagation();
+    onWatchLater?.(video);
+  };
+
+  const handleLike = (e) => {
+    e.stopPropagation();
+    onLikeVideo?.(video);
+  };
 
   return (
     <div
@@ -57,18 +74,39 @@ function VideoCard({ video, onVideoClick }) {
           </div>
 
           <p>
-            {video.views} views · {video.uploaded}
+            {video.views} · {video.uploaded}
           </p>
 
         </div>
 
         {/* More Options */}
-        <button
-          className="video-more-btn"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <MoreVertical size={19} />
-        </button>
+        <div className="video-actions">
+
+          <button
+            className="video-more-btn"
+            title="Watch Later"
+            onClick={handleWatchLater}
+          >
+            <Clock size={18} />
+          </button>
+
+          <button
+            className="video-more-btn"
+            title="Like Video"
+            onClick={handleLike}
+          >
+            <ThumbsUp size={18} />
+          </button>
+
+          <button
+            className="video-more-btn"
+            title="More Options"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <MoreVertical size={19} />
+          </button>
+
+        </div>
 
       </div>
 

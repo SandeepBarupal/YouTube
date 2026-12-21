@@ -528,4 +528,16 @@
 }
 
 
+.header {
+  background: var(--app-surface);
+  color: var(--app-text);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.header input {
+  background: var(--app-input);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+}
+
 

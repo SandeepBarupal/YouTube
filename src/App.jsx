@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 // Components
 import Header from "./components/Header";
@@ -24,12 +24,26 @@ function App() {
 
   const [activeList, setActiveList] = useState("Home");
   const [sidebarOpen, setSidebarOpen] = useState(true);
-
-  // Dark Mode
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  // Search Query
   const [searchQuery, setSearchQuery] = useState("");
+
+  // Global Dark Mode
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => localStorage.getItem("darkMode") === "true"
+  );
+
+  useEffect(() => {
+    document.documentElement.setAttribute(
+      "data-theme",
+      isDarkMode ? "dark" : "light"
+    );
+
+    localStorage.setItem("darkMode", String(isDarkMode));
+  }, [isDarkMode]);
+
+  // Navigation
+  const handleNavigation = (page) => {
+    setActiveList(page);
+  };
 
   // Page Routing
   const renderPage = () => {
@@ -64,59 +78,37 @@ function App() {
         return <Settings />;
 
       default:
-        return (
-          <div className="page-placeholder">
-            <h2>{activeList}</h2>
-            <p>This page is coming soon.</p>
-          </div>
-        );
+        return <Home />;
     }
   };
 
   return (
+    <div className={`app ${isDarkMode ? "dark-mode" : "light-mode"}`}>
 
-    <div
-      className={`app ${
-        isDarkMode ? "dark-mode" : "light-mode"
-      }`}
-    >
-
-      {/* Header */}
       <Header
         appname="YouTube"
         onMenuClick={() => setSidebarOpen(prev => !prev)}
         onSearch={(query) => {
           setSearchQuery(query);
-          setActiveList("Search");
+          handleNavigation("Search");
         }}
-        onNavigate={setActiveList}
+        onNavigate={handleNavigation}
         isDarkMode={isDarkMode}
-        onThemeToggle={() => {
-          setIsDarkMode(prev => !prev);
-        }}
+        onThemeToggle={() => setIsDarkMode(prev => !prev)}
       />
 
-      {/* Main Layout */}
       <div className="app-layout">
 
-        {/* Sidebar */}
         {sidebarOpen && (
           <Sidebar
             activeList={activeList}
-            onSelectList={setActiveList}
+            onSelectList={handleNavigation}
             appname="YouTube"
           />
         )}
 
-        {/* Main Content */}
-        <main
-          className={`app-main ${
-            !sidebarOpen ? "expanded" : ""
-          }`}
-        >
-
+        <main className={`app-main ${!sidebarOpen ? "expanded" : ""}`}>
           {renderPage()}
-
         </main>
 
       </div>
