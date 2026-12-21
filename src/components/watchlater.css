@@ -1,0 +1,19 @@
+ .watchlater-page { min-height: calc(100vh - 64px); display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 30px; padding: 28px 32px; background: #fff; color: #181818; box-sizing: border-box; }
+.watchlater-hero { height: 340px; padding: 24px; border-radius: 16px; background: linear-gradient(145deg,#dbeafe,#eef2ff); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+.watchlater-hero-icon { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #2563eb; }
+.watchlater-hero h1 { margin: 18px 0 6px; font-size: 25px; }
+.watchlater-hero p { margin: 0 0 18px; color: #555; font-size: 13px; }
+.watchlater-play { display: flex; align-items: center; gap: 8px; padding: 10px 17px; border: 0; border-radius: 22px; background: #181818; color: #fff; font-weight: 600; cursor: pointer; }
+.watchlater-play:disabled { opacity: .45; cursor: not-allowed; }
+.watchlater-list { display: grid; align-content: start; gap: 16px; padding-top: 5px; }
+.watchlater-item { display: flex; align-items: center; gap: 15px; }
+.watchlater-thumb { position: relative; width: 180px; height: 102px; flex: 0 0 180px; border-radius: 10px; }
+.watchlater-thumb span { position: absolute; right: 7px; bottom: 6px; padding: 3px 5px; border-radius: 4px; background: #111; color: #fff; font-size: 11px; }
+.watchlater-info { flex: 1; min-width: 0; }
+.watchlater-info h3 { margin: 0 0 7px; font-size: 15px; }
+.watchlater-info p, .watchlater-info span { margin: 0 0 5px; color: #777; font-size: 12px; }
+.watchlater-remove { border: 0; background: transparent; color: #777; cursor: pointer; padding: 8px; }
+.watchlater-empty { padding: 65px 10px; text-align: center; color: #777; }
+.watchlater-empty h3 { color: #222; }
+@media (max-width: 850px) { .watchlater-page { grid-template-columns: 1fr; padding: 20px 15px; } .watchlater-hero { height: auto; min-height: 230px; } }
+@media (max-width: 500px) { .watchlater-thumb { width: 125px; height: 75px; flex-basis: 125px; } .watchlater-info h3 { font-size: 13px; } }

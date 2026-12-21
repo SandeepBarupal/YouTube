@@ -1,0 +1,20 @@
+ .subscriptions-page { min-height: calc(100vh - 64px); padding: 28px 32px; box-sizing: border-box; }
+.subscriptions-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+.subscriptions-heading h1 { margin: 0 0 7px; font-size: 25px; }
+.subscriptions-heading p { margin: 0; color: #777; font-size: 14px; }
+.subscription-list { display: grid; gap: 18px; max-width: 900px; }
+.subscription-card { padding: 18px; border: 1px solid #e9e9e9; border-radius: 14px; background: #fff; }
+.subscription-channel { display: flex; align-items: center; gap: 14px; }
+.subscription-avatar { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 20px; font-weight: 700; }
+.subscription-channel-info { flex: 1; min-width: 0; }
+.subscription-channel-info h3 { margin: 0 0 4px; font-size: 16px; }
+.subscription-channel-info span, .subscription-channel-info p { color: #777; font-size: 12px; }
+.subscription-channel-info p { margin: 5px 0 0; }
+.subscription-bell { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f2f2f2; cursor: pointer; }
+.subscription-bell.enabled { color: #2563eb; background: #e8f0ff; }
+.subscription-latest { display: flex; align-items: center; gap: 14px; margin: 18px 0 0 66px; padding-top: 16px; border-top: 1px solid #eee; }
+.subscription-thumbnail { width: 116px; height: 68px; flex: 0 0 116px; display: grid; place-items: center; border-radius: 9px; color: white; background: linear-gradient(135deg,#303f9f,#111827); }
+.subscription-label { color: #777; font-size: 10px; font-weight: 700; letter-spacing: .7px; }
+.subscription-latest h4 { margin: 5px 0; font-size: 14px; }
+.subscription-latest p { margin: 0; color: #777; font-size: 12px; }
+@media (max-width: 600px) { .subscriptions-page { padding: 20px 13px; } .subscriptions-heading h1 { font-size: 21px; } .subscription-card { padding: 13px; } .subscription-latest { margin-left: 0; } .subscription-thumbnail { width: 90px; flex-basis: 90px; } }

@@ -1,0 +1,24 @@
+ .history-page { min-height: calc(100vh - 64px); display: flex; gap: 50px; padding: 30px 34px; color: #181818; background: #fff; box-sizing: border-box; }
+.history-main { width: min(760px, 100%); }
+.history-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 22px; }
+.history-heading h1 { margin: 0 0 6px; font-size: 25px; }
+.history-heading p { margin: 0; color: #777; font-size: 13px; }
+.history-clear { display: flex; align-items: center; gap: 7px; border: 0; border-radius: 20px; padding: 10px 13px; background: #f2f2f2; cursor: pointer; font-weight: 600; }
+.history-search { display: flex; align-items: center; gap: 10px; max-width: 430px; height: 42px; padding: 0 13px; border-bottom: 1px solid #999; color: #666; }
+.history-search input { width: 100%; border: 0; outline: 0; font-size: 14px; }
+.history-items { margin-top: 22px; display: grid; gap: 17px; }
+.history-item { display: flex; align-items: center; gap: 15px; }
+.history-thumb { position: relative; width: 175px; height: 98px; flex: 0 0 175px; border-radius: 9px; }
+.history-thumb span { position: absolute; right: 7px; bottom: 6px; padding: 3px 5px; border-radius: 4px; background: #111; color: #fff; font-size: 11px; }
+.history-info { flex: 1; min-width: 0; }
+.history-info h3 { margin: 0 0 7px; font-size: 15px; }
+.history-info p { margin: 0 0 7px; color: #777; font-size: 12px; }
+.history-info span { display: flex; align-items: center; gap: 5px; color: #888; font-size: 11px; }
+.history-remove { border: 0; background: transparent; color: #777; cursor: pointer; padding: 8px; }
+.history-empty { padding: 55px 10px; text-align: center; color: #777; }
+.history-empty h3 { color: #222; }
+.history-side { width: 210px; padding: 15px 0; border-left: 1px solid #eee; padding-left: 25px; }
+.history-side h3 { font-size: 15px; }
+.history-side p { color: #666; font-size: 13px; padding: 8px 0; }
+@media (max-width: 800px) { .history-page { padding: 22px 15px; } .history-side { display: none; } }
+@media (max-width: 500px) { .history-heading { align-items: flex-start; flex-direction: column; } .history-thumb { width: 125px; height: 75px; flex-basis: 125px; } .history-info h3 { font-size: 13px; } }
